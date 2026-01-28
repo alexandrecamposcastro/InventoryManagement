@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AC | Enterprise Asset Management</title>
+    <style>
+        :root { --primary: #2563eb; --bg: #f1f5f9; --text: #1e293b; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; }
+        
+        .sidebar { width: 260px; background: #0f172a; color: white; height: 100vh; padding: 20px; position: fixed; }
+        .main { margin-left: 300px; padding: 40px; width: 100%; }
+        
+        .card { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { text-align: left; padding: 12px; border-bottom: 2px solid #e2e8f0; color: #64748b; font-size: 13px; }
+        td { padding: 15px; border-bottom: 1px solid #f1f5f9; }
+        
+        .form-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        input, select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+        
+        .btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-del { color: #ef4444; text-decoration: none; font-size: 13px; }
+        
+        .badge { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>AC CORE</h2>
+        <p style="color: #64748b; font-size: 12px;">Enterprise Resource Planning</p>
+        <hr style="border: 0.5px solid #1e293b; margin: 20px 0;">
+        <nav>
+            <p style="color: var(--primary)">Dashboard</p>
+            <p>Relatórios</p>
+            <p>Configurações</p>
+        </nav>
+    </div>
+
+    <div class="main">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <h1>Inventory Management</h1>
+            <div style="font-size: 12px; text-align: right;">
+                <b>Package:</b> br.com.alexandrecamposcastro<br>
+                <b>System Status:</b> <span style="color: #22c55e;">ONLINE (H2 DB)</span>
+            </div>
+        </header>
+
+        <div class="card">
+            <h3>Registrar Novo Ativo</h3>
+            <form th:action="@{/save}" th:object="${newAsset}" method="post" class="form-grid">
+                <input type="text" th:field="*{name}" placeholder="Nome do Equipamento" required>
+                <input type="text" th:field="*{category}" placeholder="Categoria (ex: Servidor)">
+                <input type="number" th:field="*{quantity}" placeholder="Qtd">
+                <button type="submit" class="btn">Salvar no Banco</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Ativos em Estoque</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Equipamento</th>
+                        <th>Categoria</th>
+                        <th>Quantidade</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="asset : ${assets}">
+                        <td th:text="${asset.id}"></td>
+                        <td th:text="${asset.name}" style="font-weight: 600;"></td>
+                        <td th:text="${asset.category}"></td>
+                        <td th:text="${asset.quantity}"></td>
+                        <td><span class="badge">DISPONÍVEL</span></td>
+                        <td>
+                            <a th:href="@{'/delete/' + ${asset.id}}" class="btn-del">Remover</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
